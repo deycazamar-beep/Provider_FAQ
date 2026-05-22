@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FAQ — Accordion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --title-accent: #A92A27;
+      --question-accent: #002B5C;
+      --answer-color: #000000;
+      --bg: #f3f7fb;
+      --muted: #6b7280;
+      --max-width: 920px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Work Sans', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--answer-color);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:48px 16px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .wrap{width:100%;max-width:var(--max-width)}
+
+    .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+
+    .page-title{
+      font-family: 'Poppins', 'Work Sans', system-ui;
+      font-weight:600;
+      color:var(--title-accent);
+      font-size:36px;
+      margin:0;
+      line-height:1.05;
+    }
+
+    .expand-all{
+      background:var(--title-accent);
+      border:1px solid var(--title-accent);
+      color:#ffffff;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      font-family: 'Work Sans', system-ui;
+    }
+
+    .expand-row{margin-top:12px;margin-bottom:12px;display:flex;justify-content:flex-end}
+
+    .lead{margin:0 0 18px 0;color:var(--muted);font-size:20px}
+
+    .recommend{background:#f8fafc;border-left:4px solid var(--question-accent);padding:12px 16px;margin-bottom:20px;border-radius:6px;color:var(--muted);font-size:14px}
+    .recommend b{color:var(--question-accent); font-weight:600}
+
+    .instruction{font-family:'Poppins', system-ui;font-weight:400;color:#000000;font-size:16px;margin:0 0 18px 0}
+    .expand-row{margin-top:14px;display:flex;justify-content:flex-end}
+
+    .sections{display:flex;flex-direction:column;gap:12px}
+
+    .section{
+      background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 6px 20px rgba(2,6,23,0.04);
+      border:1px solid #eef2f7;
+    }
+
+    .section-header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 6px;cursor:pointer;border-radius:6px
+    }
+
+    .section-title{font-family:'Poppins', 'Work Sans';font-weight:600;color:var(--title-accent);font-size:20px;margin:0}
+
+    .section-body{overflow:hidden;max-height:0;transition:max-height .36s ease,opacity .22s ease;opacity:0}
+
+    .section[aria-expanded="true"]{border-color:transparent}
+    .section[aria-expanded="true"] .section-header{background:#A92A27}
+    .section[aria-expanded="true"] .section-title,
+    .section[aria-expanded="true"] .section-header .chev{color:#ffffff}
+    .section[aria-expanded="true"] .section-body{opacity:1;max-height:1000px}
+
+    .faq-item{border-top:1px solid #f1f5f9;padding-top:12px;margin-top:12px}
+    .faq-item:first-child{border-top:0;padding-top:18px;margin-top:0}
+
+    .question{background:transparent;border:0;padding:6px 0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;width:100%;text-align:left}
+    .question-title{font-family:'Work Sans', system-ui;font-weight:600;color:var(--question-accent);font-size:16px;margin:0;flex:1}
+    .chev{transition:transform .2s ease;color:var(--question-accent);flex-shrink:0}
+
+    .answer{color:var(--answer-color);font-size:15.5px;line-height:1.6;margin-top:8px;display:none}
+
+    .section-header:focus{outline:none;box-shadow:none}
+
+    @media (max-width:520px){.page-title{font-size:28px}.section-title{font-size:18px}.question-title{font-size:15px}.answer{font-size:15px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header-row">
+      <div></div>
+    </div>
+
+    <p class="instruction">If you can't find what you are looking for, refer to the <a href="https://indd.adobe.com/view/b5dfbc49-cc2a-4eff-a6a4-9bcf4e75d672" target="_blank" rel="noopener"><strong>Provider Portal Guide</strong></a> in the top navigation for step-by-step instructions, or contact us via the portal inbox or Live Chat.</p>
+    <div class="expand-row"><button class="expand-all" id="expandAll" aria-pressed="false">Expand All</button></div>
+
+    <main class="sections" id="sections">
+
+      <section class="section" id="sec-elig" aria-labelledby="sec-elig-label" aria-expanded="false">
+        <div class="section-header" role="button" tabindex="0" id="sec-elig-label" aria-controls="sec-elig-body">
+          <h2 class="section-title">Eligibility & Member Search</h2>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body" id="sec-elig-body">
+          <div class="faq-item">
+            <button class="question" aria-controls="q1">
+              <span class="question-title">Why can’t I find a member?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q1" class="answer">Verify that the Member ID, Last Name, and Date of Birth are entered correctly. The Date of Birth must be entered in the portal’s required format. Confirm there are no typos in the member’s name or ID number. If the information is correct but the member is still not found, the member may not be active for the selected Date of Service.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q2">
+              <span class="question-title">What information is required to check eligibility?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q2" class="answer">You will need the member’s Member ID or Last Name and Date of Birth, along with the Date of Service.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q3">
+              <span class="question-title">What does “Active Coverage” mean?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q3" class="answer">Active coverage means the member’s policy is valid on the selected Date of Service. Coverage details and benefits will be displayed only if the member is active on that date.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q4">
+              <span class="question-title">Does eligibility guarantee payment?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q4" class="answer">No. Eligibility confirms whether the policy is active. All services are subject to plan terms, conditions, and claim review.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q5">
+              <span class="question-title">Who is Total Scholastic Solutions (TSS)?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q5" class="answer">TSS is your insurance company. TieCare is TSS's international division, offering insurance products and services to the education segments outside the United States.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q6">
+              <span class="question-title">What types of private insurance does TSS offer?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q6" class="answer">We provide tailored insurance coverage and employee benefits for expat educators and faculty worldwide. Learn more at <a href="https://totalscholasticsolutions.com/" target="_blank" rel="noreferrer noopener">totalscholasticsolutions.com</a>.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q7">
+              <span class="question-title">What is the TSS tax ID number and address?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q7" class="answer">The tax ID number is TIN #99-0698906, and the headquarters address is 55 Hospital Center Commons, Hilton Head Island, SC 29926.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q8">
+              <span class="question-title">Can I update my bank details online?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q8" class="answer">To update your bank details, download the wire transfer form from the Provider Portal's Forms page, complete it, and email it to <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a>.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q9">
+              <span class="question-title">How many days do I have to submit the claim?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q9" class="answer">It must be submitted within 180 days of the date of service; otherwise, it will be denied for untimely filing.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q10">
+              <span class="question-title">What is the timeframe to process a claim payment?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q10" class="answer">30 business days if all required claim information has been received.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q11">
+              <span class="question-title">Where should the Pricelist be sent?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q11" class="answer">Please send the document to the Direct Billing team at <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a>.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q12">
+              <span class="question-title">Where should any service updates be sent?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q12" class="answer">Please send to the Direct Billing team at <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a> with the related documents.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q13">
+              <span class="question-title">Where should I request TSS legal documentation?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q13" class="answer">Please send the request to the Direct Billing team at <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a>.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q14">
+              <span class="question-title">Where do I request the TSS/TIECARE logo to upload to my website?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q14" class="answer">Please send the request to the Direct Billing team at <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec-auth" aria-labelledby="sec-auth-label" aria-expanded="false">
+        <div class="section-header" role="button" tabindex="0" id="sec-auth-label" aria-controls="sec-auth-body">
+          <h2 class="section-title">Authorizations</h2>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body" id="sec-auth-body">
+          <div class="faq-item">
+            <button class="question" aria-controls="q15">
+              <span class="question-title">Do I need pre-authorization for a consultation?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q15" class="answer">No pre-authorization is required.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q16">
+              <span class="question-title">Why can’t I see my pre-authorization request?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+              <div id="q16" class="answer">Please confirm that the request was submitted successfully. For additional guidance, refer to the <a href="https://indd.adobe.com/view/b5dfbc49-cc2a-4eff-a6a4-9bcf4e75d672" target="_blank" rel="noreferrer noopener"><strong>Provider Portal Guide</strong></a>. If the request is still not displayed, you may use <strong>Live Chat</strong> (Talk Desk) within the provider portal for assistance.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q17">
+              <span class="question-title">Why is my authorization still pending?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q17" class="answer">Pre-authorization requests go through stages, and processing time varies by request complexity and documentation. You can check the status in the Pre-Authorizations section of the portal. If it remains pending beyond the expected time, use <strong>Live Chat</strong> (Talk Desk) in the provider portal for assistance.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q18">
+              <span class="question-title">When do I need to request pre-authorization?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q18" class="answer">Please admit the patient first, then request pre-authorization within 24 hours of admission. If the admission is scheduled, you can request pre-authorization in advance via the provider portal's pre-authorization request section.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec-claims" aria-labelledby="sec-claims-label" aria-expanded="false">
+        <div class="section-header" role="button" tabindex="0" id="sec-claims-label" aria-controls="sec-claims-body">
+          <h2 class="section-title">Claims</h2>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body" id="sec-claims-body">
+          <div class="faq-item">
+            <button class="question" aria-controls="q19">
+              <span class="question-title">Why is my claim not showing up on the portal?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q19" class="answer">If a claim is missing, verify that it was submitted successfully. When searching, ensure you use the correct Claim Number or Invoice Reference Number.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q20">
+              <span class="question-title">Why hasn’t my claim status updated?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q20" class="answer">Claims can remain in a particular status while further review or verification is underway. You can check your claim status in the portal’s Claims section. If there has been no update within the expected timeframe, please contact our customer service team at <a href="mailto:customerservice@tiecare.com">customerservice@tiecare.com</a> and include your invoice reference number.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q21">
+              <span class="question-title">What is the payment method for reimbursement?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q21" class="answer">We make payments via ACH (USA bank account) and wire transfer (outside USA bank account).</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec-docs" aria-labelledby="sec-docs-label" aria-expanded="false">
+        <div class="section-header" role="button" tabindex="0" id="sec-docs-label" aria-controls="sec-docs-body">
+          <h2 class="section-title">Documents & Uploads</h2>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body" id="sec-docs-body">
+          <div class="faq-item">
+            <button class="question" aria-controls="q22">
+              <span class="question-title">Why can’t I upload documents?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q22" class="answer">First, verify that the file meets portal requirements. Ensure the file size is within the allowed limit and the format is supported (PDF is recommended). Confirm that your internet connection is stable. If needed, refresh the page and try again. If the issue persists, please email claims-related documentation to <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a>. For pre-authorization documentation, please email <a href="mailto:assist@tssassist.com">assist@tssassist.com</a>. If you are logged in to the portal, you may also use <strong>Live Chat</strong> for assistance.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q23">
+              <span class="question-title">How do I submit additional documentation?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q23" class="answer">Additional documentation can be submitted either through the portal's <strong>Find Support, Inbox</strong> section or by using the appropriate email, based on the request type. Contact details are available in the site footer.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sec-access" aria-labelledby="sec-access-label" aria-expanded="false">
+        <div class="section-header" role="button" tabindex="0" id="sec-access-label" aria-controls="sec-access-body">
+          <h2 class="section-title">Access & Login Support</h2>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body" id="sec-access-body">
+          <div class="faq-item">
+            <button class="question" aria-controls="q24">
+              <span class="question-title">Why can’t I access the portal?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q24" class="answer">Verify that your username and password are entered correctly. Ensure Caps Lock is off and that you are on the correct login page. If access issues persist, you may need to reset your credentials. If you are still unable to access the portal, please send a request to our team at <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a> to unlock your credentials.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q25">
+              <span class="question-title">Who can access the provider portal?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q25" class="answer">The portal is available to registered providers and authorized staff.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q26">
+              <span class="question-title">How do I reset my password?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q26" class="answer">If you cannot access your account, use the password reset option on the login page or contact support for assistance.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="question" aria-controls="q27">
+              <span class="question-title">What should I do if the portal is not working properly?</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="q27" class="answer">If you encounter technical issues, try refreshing the page or clearing your browser cache. If the issue persists, contact our team at <a href="mailto:directbill@tssadministration.com">directbill@tssadministration.com</a>.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      const sections = document.querySelectorAll('.section');
+      const expandAllBtn = document.getElementById('expandAll');
+
+      function setSectionExpanded(section, expanded){
+        section.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        const header = section.querySelector('.section-header');
+        const chev = header.querySelector('.chev');
+        if(expanded){ chev.style.transform = 'rotate(180deg)'; }
+        else { chev.style.transform = 'rotate(0deg)'; }
+      }
+
+      function closeAllAnswers(){
+        document.querySelectorAll('.answer').forEach(answer => {
+          answer.style.display = 'none';
+          const prevButton = answer.previousElementSibling;
+          if(prevButton){
+            const chev = prevButton.querySelector('.chev');
+            if(chev) chev.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+
+      sections.forEach(sec => {
+        const header = sec.querySelector('.section-header');
+        header.addEventListener('click', () => {
+          const expanded = sec.getAttribute('aria-expanded') === 'true';
+          sections.forEach(other => setSectionExpanded(other, false));
+          setSectionExpanded(sec, !expanded);
+        });
+        header.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
+        });
+
+        const qButtons = sec.querySelectorAll('.question');
+        qButtons.forEach(q => {
+          const answer = q.nextElementSibling;
+          answer.style.display = 'none';
+          q.addEventListener('click', () => {
+            const isOpen = answer.style.display === 'block';
+            qButtons.forEach(otherQ => {
+              const otherAnswer = otherQ.nextElementSibling;
+              const otherChev = otherQ.querySelector('.chev');
+              if(otherQ !== q){
+                otherAnswer.style.display = 'none';
+                if(otherChev) otherChev.style.transform = 'rotate(0deg)';
+              }
+            });
+            answer.style.display = isOpen ? 'none' : 'block';
+            const chev = q.querySelector('.chev');
+            chev.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+          });
+          q.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); q.click(); }
+          });
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => {
+        const anyCollapsed = Array.from(sections).some(s => s.getAttribute('aria-expanded') === 'false');
+        sections.forEach(s => setSectionExpanded(s, anyCollapsed));
+        closeAllAnswers();
+        expandAllBtn.setAttribute('aria-pressed', String(anyCollapsed));
+        expandAllBtn.textContent = anyCollapsed ? 'Collapse All' : 'Expand All';
+      });
+
+    })();
+  </script>
+</body>
+</html>
